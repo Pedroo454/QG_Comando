@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Pergaminho de perfil e senha do cadete na central",
+      "type": "object",
+      "properties": {
+        "password": {
+          "type": "string",
+          "description": "Senha de patrulha descodificada"
+        },
+        "profile": {
+          "type": "object",
+          "description": "Brasão e objetivos de admissão do combatente"
+        }
+      },
+      "required": ["password", "profile"]
+    },
+    "CadetProgress": {
+      "title": "Cadet Progress",
+      "description": "Históricos acadêmicos e físicos de papiro militar do cadete",
+      "type": "object",
+      "properties": {
+        "planner": { "type": "array", "description": "Metas cronológicas semanais" },
+        "studyLogs": { "type": "array", "description": "Sessões registradas de estudo" },
+        "flashcards": { "type": "array", "description": "Fichas de memorização ativa" },
+        "doubts": { "type": "array", "description": "Bloco de dúvidas resolvidas" },
+        "essays": { "type": "array", "description": "Redações redigidas e notas obtidas" },
+        "taf": { "type": "array", "description": "Planilha física de calistenia/aeróbico" },
+        "tafGoals": { "type": "object", "description": "Metas estabelecidas para o TAF" },
+        "achievements": { "type": "array", "description": "Medalhas de honra militar desbloqueadas" }
+      },
+      "required": ["planner", "studyLogs", "flashcards", "doubts", "essays", "taf", "tafGoals", "achievements"]
+    }
+  },
+  "firestore": {
+    "/users/{username}": {
+      "schema": "User",
+      "description": "Credenciais e contas criadas"
+    },
+    "/progress/{username}": {
+      "schema": "CadetProgress",
+      "description": "Progressões e métricas acadêmicas completas"
+    }
+  }
+}

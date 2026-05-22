@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Catch-all default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
+    }
+
+    // Rule for user credentials
+    match /users/{username} {
+      allow read, write: if isValidId(username);
+    }
+
+    // Rule for cadet metrics progress
+    match /progress/{username} {
+      allow read, write: if isValidId(username);
+    }
+  }
+}

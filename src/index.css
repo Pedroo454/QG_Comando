@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-military-bg: #0F110C;
+  --color-military-card: #1A1D16;
+  --color-military-border: #3D4936;
+  --color-military-highlight: #24291F;
+  --color-military-accent: #D4AF37;
+  --color-military-accent-hover: #B5952D;
+}

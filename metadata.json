@@ -1,0 +1,6 @@
+{
+  "name": "Missão Aprovação - Central do Cadete",
+  "description": "Planner e central de estudos para concursos militares (EsPCEx, ESA, EEAR, PMSP) e vestibulares com recursos inteligentes Gemini para geração de flashcards e simulados, bloco de dúvidas, modo TAF e correção de redações.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
